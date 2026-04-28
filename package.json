@@ -1,0 +1,56 @@
+{
+  "name": "@dropkit/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for dropkit. Lets any MCP-aware agent (Claude Desktop, Cursor, Windsurf, ChatGPT) upload, list, sign, and delete files. Falls back to a public demo project with no key.",
+  "license": "MIT",
+  "homepage": "https://dropkit.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dropkit-app/dropkit-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dropkit-app/dropkit-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-desktop",
+    "cursor",
+    "windsurf",
+    "agent",
+    "dropkit",
+    "upload",
+    "file-upload",
+    "cdn"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "dropkit-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc && chmod +x dist/index.js",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "prepublishOnly": "bun run build",
+    "smoke": "bun run build && node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
